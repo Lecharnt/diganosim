@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block title %}Reflect on your attempt — DiagnoSim{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <div class="eyebrow">06 / REFLECT ON YOUR ATTEMPT</div>
+    <h1>
+      {% if feedback.total >= 80 %}Excellent work.
+      {% elif feedback.total >= 60 %}Solid attempt.
+      {% else %}Room to grow.{% endif %}
+    </h1>
+    <p class="lede">
+      {{ patient.name }} · {{ feedback.questions_asked }} questions asked ·
+      {{ feedback.pin_count }} clues pinned
+    </p>
+  </div>
+</section>
+
+<section class="card score-card">
+  <div class="score-left">
+    <div class="score-num">{{ feedback.total }}<span class="score-of">/{{ feedback.grade.max }}</span></div>
+    <div class="muted-small">OVERALL SCORE</div>
+    <div class="muted-small mt-4" style="opacity:.7">
+      {% if feedback.grade.source == 'ai' %}Graded by AI{% else %}Heuristic (AI grader unavailable){% endif %}
+    </div>
+  </div>
+  <div class="score-middle">
+    <div class="score-pill {{ 'score-ok' if feedback.correct else 'score-miss' }}">
+      {{ '✓ Correct' if feedback.correct else '✖ Not the target' }}
+    </div>
+    <div class="eyebrow-sm mt-6">CASE DIAGNOSIS</div>
+    <div class="diagnosis-reveal">{{ feedback.disease }}</div>
+    <div class="muted-small">Your answer: {{ feedback.guess }} · Confidence: {{ feedback.confidence }}%</div>
+  </div>
+  <div class="score-right">
+    <div class="score-line">
+      <span>Information gathering &amp; clarity</span>
+      <span>{{ feedback.grade.information_gathering.score }} / {{ feedback.grade.information_gathering.max }}</span>
+    </div>
+    <div class="score-line">
+      <span>Note taking</span>
+      <span>{{ feedback.grade.note_taking.score }} / {{ feedback.grade.note_taking.max }}</span>
+    </div>
+    <div class="score-line">
+      <span>Diagnosis</span>
+      <span>{{ feedback.grade.diagnosis.score }} / {{ feedback.grade.diagnosis.max }}</span>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Detailed feedback</h2>
+
+  <div class="feedback-row">
+    <div class="feedback-head">
+      <strong>Information gathering &amp; clarity</strong>
+      <span class="pill-sm">{{ feedback.grade.information_gathering.score }} / {{ feedback.grade.information_gathering.max }}</span>
+    </div>
+    <p>{{ feedback.grade.information_gathering.feedback }}</p>
+  </div>
+
+  <div class="feedback-row">
+    <div class="feedback-head">
+      <strong>Note taking</strong>
+      <span class="pill-sm">{{ feedback.grade.note_taking.score }} / {{ feedback.grade.note_taking.max }}</span>
+    </div>
+    <p>{{ feedback.grade.note_taking.feedback }}</p>
+  </div>
+
+  <div class="feedback-row">
+    <div class="feedback-head">
+      <strong>Diagnosis</strong>
+      <span class="pill-sm">{{ feedback.grade.diagnosis.score }} / {{ feedback.grade.diagnosis.max }}</span>
+    </div>
+    <p>{{ feedback.grade.diagnosis.feedback }}</p>
+  </div>
+</section>
+
+<div class="grid-2col mt-16">
+  <section class="card">
+    <h2>What you did well</h2>
+    <ul class="feedback-list">
+      {% for s in feedback.grade.strengths %}<li>{{ s }}</li>{% endfor %}
+    </ul>
+  </section>
+  <section class="card">
+    <h2>What to work on</h2>
+    <ul class="feedback-list">
+      {% for s in feedback.grade.improvements %}<li>{{ s }}</li>{% endfor %}
+    </ul>
+  </section>
+</div>
+
+<section class="card mt-16">
+  <h2>Your pinned evidence</h2>
+  {% if feedback.pins %}
+    <ul class="review-pins">
+      {% for pin in feedback.pins %}
+        <li>
+          <span class="pin-id">{{ pin.id }}</span>
+          <span>{{ pin.text }}</span>
+          <span class="pill-sm">{{ pin.category }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="muted-small">No evidence was pinned this attempt.</p>
+  {% endif %}
+</section>
+
+<div class="footer-actions">
+  <a href="{{ url_for('evidence', id=0) }}" class="btn-ghost">Inspect source records</a>
+  <a href="{{ url_for('keep_building') }}" class="btn-primary">Next steps</a>
+</div>
+{% endblock %}

@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block title %}Interview — DiagnoSim{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <div class="eyebrow">03 / INTERVIEW</div>
+    <h1>Listen closely. Follow the evidence.</h1>
+    <p class="lede">{{ patient.name }} · {{ discipline }} · Calm · {{ summary.remaining }} questions remaining</p>
+  </div>
+  <button id="ready-btn" class="btn-primary">
+    Ready to diagnose
+  </button>
+</section>
+
+<div class="interview-grid">
+
+  <aside class="stack">
+    <div class="card patient-mini">
+      <div class="patient-hero">
+        <div class="avatar-md">{{ patient.name.split()[0][0] }}{{ patient.name.split()[-1][0] }}</div>
+        <div>
+          <div class="patient-name">{{ patient.name }}</div>
+          <div class="muted-small">{{ patient.age }} years</div>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="eyebrow-sm">CHIEF COMPLAINT</div>
+      <blockquote class="small">&ldquo;{{ patient.opening_symptom }}&rdquo;</blockquote>
+      <div class="muted-small info-tag">
+        <span class="dot-small"></span> Illustrative case · example data
+      </div>
+    </div>
+
+    <div class="card progress-card">
+      <div class="progress-head">
+        <strong id="q-count">{{ summary.questions_asked }} questions asked</strong>
+        <span class="muted-small" id="q-remaining">{{ summary.remaining }} / {{ summary.questions_budget }} remaining</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="q-fill"
+             data-pct="{{ ((summary.questions_asked / summary.questions_budget * 100) | round(1)) }}"></div>
+      </div>
+  </aside>
+
+  <section class="card chat-panel">
+    <div class="chat-head">
+      <span>Patient conversation</span>
+      <span class="pill pill-success">&#9679; In progress</span>
+    </div>
+    <hr>
+    <div id="chat-log" class="chat-log">
+      {% for msg in conversation %}
+        {% if msg.role == 'patient' %}
+          <div class="msg msg-patient" data-message-id="{{ msg.message_id }}">
+            <div class="msg-meta">{{ 'Alex' if msg.turn > 0 else 'Presenting' }}</div>
+            <div class="msg-body">{{ msg.text }}</div>
+            <div class="msg-actions">
+              <button class="pin-btn" data-message-id="{{ msg.message_id }}"
+                      data-label="Observation">Pin as evidence</button>
+            </div>
+          </div>
+        {% else %}
+          <div class="msg msg-doctor">
+            <div class="msg-meta">YOU</div>
+            <div class="msg-body">{{ msg.text }}</div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    <form id="chat-form" class="chat-input">
+      <input id="chat-input" type="text" placeholder="Ask {{ patient.name.split()[0] }} your next question…" autocomplete="off">
+      <button class="btn-primary" type="submit" id="send-btn">Send</button>
+    </form>
+    <div class="muted-tiny">One question at a time · Enter to send</div>
+  </section>
+
+  <aside class="card notebook">
+    <div class="notebook-head">
+      <strong>Evidence notebook</strong>
+      <span class="pill-sm" id="pin-count">{{ pins|length }}</span>
+    </div>
+    <p class="muted-small">Patient statements stay linked to their original turn.</p>
+    <div id="pin-list" class="pin-list">
+      {% for pin in pins %}
+        <div class="pin-item" data-pin-id="{{ pin.id }}">
+          <div class="pin-top">
+            <span class="pill-sm">{{ pin.category }}</span>
+            <span class="pin-id">{{ pin.id }}</span>
+          </div>
+          <div class="pin-text">{{ pin.text }}</div>
+          <div class="pin-footer">
+            <span class="muted-tiny">Patient, turn {{ pin.turn }}</span>
+            <button class="unpin" data-pin-id="{{ pin.id }}">Remove</button>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+    <div class="notebook-footer">
+      <a href="{{ url_for('reason') }}" class="btn-ghost full">Open notebook &amp; differential</a>
+    </div>
+  </aside>
+
+</div>
+{% endblock %}

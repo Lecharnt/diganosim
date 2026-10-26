@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Meet your patient — DiagnoSim{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="eyebrow">02 / MEET YOUR PATIENT</div>
+  <h1>A new conversation starts here.</h1>
+  <p class="lede">Read the presenting concern, then let curiosity guide your questions.</p>
+</section>
+
+<section class="meet-grid">
+  <div class="card patient-hero-card">
+    <div class="patient-hero">
+      <div class="avatar-lg">{{ patient.name.split()[0][0] }}{{ patient.name.split()[-1][0] }}</div>
+      <div>
+        <div class="patient-name">{{ patient.name }}</div>
+        <div class="muted-small">{{ patient.age }} years · {{ discipline }}</div>
+      </div>
+      <span class="pill">{{ 'Calm' if patient.trust >= 0.2 else ('Guarded' if patient.trust < -0.2 else 'Neutral') }}</span>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="quote-block">
+      <div class="eyebrow-sm">IN THE PATIENT'S WORDS</div>
+      <blockquote>&ldquo;{{ patient.opening_symptom }}&rdquo;</blockquote>
+      <div class="muted-small">{{ patient.name }} · presenting concern</div>
+    </div>
+
+    <div class="info-strip">
+      <span class="dot-small"></span>
+      The diagnosis and source records stay hidden until feedback. Build your assessment from what the patient tells you.
+    </div>
+    <div class="muted-small info-tag">
+      <span class="dot-small"></span> Illustrative case · example data
+    </div>
+  </div>
+
+  <aside class="card side-panel">
+    <div class="side-icon">&#9878;</div>
+    <h3>Your task</h3>
+    <p>Ask questions to uncover symptoms. Take notes as you go.</p>
+    <hr>
+    <ol class="task-list">
+      <li><span class="num">01</span> Listen before narrowing your differential.</li>
+      <li><span class="num">02</span> Pin patient statements to preserve their origin.</li>
+      <li><span class="num">03</span> Explain your reasoning when you submit.</li>
+    </ol>
+    <p class="muted-small">No treatment planning is required. This exercise focuses on interviewing and diagnostic reasoning.</p>
+  </aside>
+</section>
+
+<div class="footer-actions">
+  <a href="{{ url_for('setup') }}" class="btn-ghost">Back to setup</a>
+  <div class="footer-actions-right">
+    <span class="muted-small">Your notebook will be ready alongside the conversation.</span>
+    <button id="begin-btn" class="btn-primary" type="button">Begin interview</button>
+  </div>
+</div>
+{% endblock %}

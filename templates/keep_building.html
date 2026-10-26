@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Keep building — DiagnoSim{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <div class="eyebrow">08 / KEEP BUILDING</div>
+    <h1>Turn today's feedback into your next step.</h1>
+    <p class="lede">You scored {{ feedback.total }}/100 on {{ patient.name }}'s case. Revisit the gaps, then practice with intention.</p>
+  </div>
+</section>
+
+<div class="next-grid">
+  <div class="card next-card featured">
+    <div class="side-icon">&#8635;</div>
+    <h3>Retry same case</h3>
+    <p>Meet a new patient with a fresh question budget. Focus on an open question and a reflective summary.</p>
+    <button class="btn-primary" data-action="retry">Retry this specialty</button>
+  </div>
+
+  <div class="card next-card">
+    <div class="side-icon">&#10024;</div>
+    <h3>New case, same specialty</h3>
+    <p>Stay in {{ discipline }} and test your reasoning on a different presentation.</p>
+    <button class="btn-ghost" data-action="retry">Generate a new case</button>
+  </div>
+
+  <div class="card next-card">
+    <div class="side-icon">&#9881;</div>
+    <h3>Change your practice</h3>
+    <p>Choose a different specialty or personality. Try Anxious or Frustrated next.</p>
+    <a href="{{ url_for('setup') }}" class="btn-ghost">Back to setup</a>
+  </div>
+</div>
+
+<section class="card mt-16">
+  <h2>Past attempts</h2>
+  <p class="muted-small">A record of your recent illustrative attempts.</p>
+  <table class="attempts">
+    <thead>
+      <tr><th>Specialty</th><th>Diagnosis</th><th>Score</th><th>Date</th></tr>
+    </thead>
+    <tbody>
+      <tr class="current">
+        <td>{{ discipline }}</td>
+        <td>{{ feedback.disease }}</td>
+        <td>{{ feedback.total }} / 100</td>
+        <td>{{ now if now else 'Current attempt' }}</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+{% endblock %}

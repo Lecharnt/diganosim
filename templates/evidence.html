@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Evidence — DiagnoSim{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <div class="eyebrow">07 / EVIDENCE INSPECTION</div>
+    <h1>Trace the claim to its source.</h1>
+  </div>
+</section>
+
+<div class="evidence-grid">
+  <aside class="card">
+    <div class="pin-top"><span class="pill-sm">Record {{ record_index + 1 }} of {{ record_total }}</span></div>
+    <div class="record-id">{{ record_id }}</div>
+    <div class="divider"></div>
+    <div class="record-meta">
+      <div><span class="muted-small">Source organization</span><strong>{{ record.source or 'MedQuAD (illustrative)' }}</strong></div>
+      <div><span class="muted-small">Focus area</span><strong>{{ feedback.disease }}</strong></div>
+    </div>
+
+    <div class="info-strip mt-12">
+      <span class="dot-small"></span>
+      Illustrative record from the dataset. Not a live clinical citation.
+    </div>
+
+    {% if record_total > 1 %}
+    <div class="record-nav">
+      {% if record_index > 0 %}<a href="{{ url_for('evidence', id=record_index - 1) }}" class="btn-ghost">← Previous</a>{% endif %}
+      {% if record_index < record_total - 1 %}<a href="{{ url_for('evidence', id=record_index + 1) }}" class="btn-primary">Next →</a>{% endif %}
+    </div>
+    {% endif %}
+  </aside>
+
+  <section class="card">
+    <div class="eyebrow-sm">QUESTION</div>
+    <h2>{{ record.question }}</h2>
+    <div class="eyebrow-sm mt-12">FULL ANSWER</div>
+    <p>{{ record.answer }}</p>
+  </section>
+</div>
+
+<div class="footer-actions">
+  <a href="{{ url_for('review') }}" class="btn-ghost">Back to report</a>
+  <a href="{{ url_for('keep_building') }}" class="btn-primary">Next steps</a>
+</div>
+{% endblock %}

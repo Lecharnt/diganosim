@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Set up — DiagnoSim{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="eyebrow">01 / SET UP YOUR PRACTICE</div>
+  <h1>Where would you like to begin?</h1>
+  <p class="lede">Choose a specialty and shape the conversation. Every case is a fresh opportunity to reason.</p>
+</section>
+
+<section class="card">
+  <div class="card-head">
+    <h2>Select a specialty</h2>
+    <span class="muted-small">
+      <span class="dot-small"></span> Illustrative case · example data
+    </span>
+  </div>
+
+  <form id="setup-form" class="specialty-grid">
+    {% for name in disciplines %}
+      <label class="specialty-option">
+        <input type="radio" name="discipline" value="{{ name }}"
+               {% if loop.first %}checked{% endif %}>
+        <div class="specialty-body">
+          <span class="specialty-name">{{ name }}</span>
+          <span class="specialty-meta">{{ disciplines_meta[name] }}</span>
+        </div>
+        <span class="specialty-check">&#10003;</span>
+      </label>
+    {% endfor %}
+  </form>
+
+  <div class="focus-row">
+    <label for="focus" class="muted-small">Anything in particular to focus on?</label>
+    <input id="focus" type="text"
+           placeholder="e.g. diagnoses that present with headaches" autocomplete="off">
+  </div>
+
+  <div class="setup-actions">
+    <button id="generate-btn" class="btn-primary" type="button">
+      Generate patient
+    </button>
+    <span id="setup-error" class="error"></span>
+  </div>
+</section>
+{% endblock %}
