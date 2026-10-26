@@ -1,24 +1,76 @@
-# Compiled class file
-*.class
+# ---------- Python bytecode ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
 
-# Log file
+# ---------- Virtual environments ----------
+.venv/
+venv/
+env/
+ENV/
+.pyprojectx/
+
+# ---------- Secrets ----------
+.env
+.env.*
+!.env.example
+
+# ---------- Build artifacts specific to this project ----------
+disease_embeddings.npz
+*.npz
+
+# ---------- Dataset ----------
+# Uncomment if you don't want to commit the CSV (recommended for the full
+# MedQuAD dataset — it's ~10 MB and regenerable from the GitHub repo).
+# medquad.csv
+# medquad_test.csv
+
+# ---------- Testing ----------
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+
+# ---------- Type-checking ----------
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyright/
+
+# ---------- Jupyter (in case you explore data) ----------
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# ---------- Editor / IDE ----------
+.vscode/
+# If you want to SHARE workspace settings with collaborators, remove the
+# .vscode/ line above and instead ignore only the transient files:
+# .vscode/*
+# !.vscode/settings.json
+# !.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+
+# ---------- macOS ----------
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# ---------- Windows (harmless if you never use it) ----------
+Thumbs.db
+Desktop.ini
+
+# ---------- Logs ----------
 *.log
+logs/
 
-# BlueJ files
-*.ctxt
-
-# Mobile Tools for Java (J2ME)
-.mtj.tmp/
-
-# Package Files #
-*.jar
-*.war
-*.nar
-*.ear
-*.zip
-*.tar.gz
-*.rar
-
-# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
-hs_err_pid*
-replay_pid*
+# ---------- Temporary files ----------
+*.tmp
+*.bak
+*.orig
