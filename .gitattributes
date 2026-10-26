@@ -1,2 +1,52 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# ---------- Line endings ----------
+# Normalize everything to LF in the repository, regardless of the developer's OS.
+* text=auto eol=lf
+
+# Windows-native scripts need CRLF to run.
+*.bat  text eol=crlf
+*.cmd  text eol=crlf
+*.ps1  text eol=crlf
+
+# Preserve exact bytes — never normalize.
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.ico  binary
+*.pdf  binary
+*.npz  binary
+*.npy  binary
+*.zip  binary
+
+# ---------- Diff behavior ----------
+# Show word-level diffs inside HTML/CSS/JS/Python — cleaner review in PRs.
+*.py   diff=python
+*.html diff=html
+*.css  diff=html
+*.js   diff=javascript
+
+# CSV: use the built-in CSV diff so GitHub shows a readable table
+# instead of a giant wall of one-line changes.
+*.csv  diff=csv
+
+# ---------- Jinja templates ----------
+# Your .html files are Jinja, but GitHub already highlights HTML syntax fine.
+# If you prefer Jinja-aware highlighting, uncomment:
+# templates/*.html linguist-language=HTML
+
+# ---------- GitHub language stats ----------
+# Don't count cache/data files toward the "Languages" bar on the repo page.
+disease_embeddings.npz  linguist-vendored
+medquad.csv             linguist-documentation
+
+# Vendor directories (none yet, but useful to have ready).
+.venv/**         linguist-vendored
+.pyprojectx/**   linguist-vendored
+
+# ---------- Archive exclusion ----------
+# `git archive` (used for releases, zip downloads) will skip these.
+.github/         export-ignore
+.pytest_cache/   export-ignore
+.vscode/         export-ignore
+tests/           export-ignore
+test_app.py      export-ignore
