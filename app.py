@@ -842,6 +842,7 @@ def api_start():
         "role": "patient",
         "text": state["patient"]["opening_symptom"],
         "turn": 0,
+        "sender_name": 'Presenting',
         "message_id": str(uuid.uuid4()),
         "opening": True,
     }]
@@ -908,6 +909,7 @@ def api_message():
     state["conversation"].append({
         "role": "doctor",
         "text": text,
+        "sender_name": "Doctor",
         "turn": state["questions_asked"] * 2 + 1,
         "message_id": str(uuid.uuid4()),
     })
@@ -921,6 +923,7 @@ def api_message():
     state["questions_asked"] += 1
     patient_turn = {
         "role": "patient",
+        "sender_name": state["patient"]["name"],
         "text": reply,
         "turn": state["questions_asked"] * 2,
         "message_id": str(uuid.uuid4()),
@@ -1168,6 +1171,7 @@ def api_retry():
     state["conversation"] = [{
         "role": "patient",
         "text": state["patient"]["opening_symptom"],
+        "sender_name": state["patient"]["name"],
         "turn": 0,
         "message_id": str(uuid.uuid4()),
         "opening": True,

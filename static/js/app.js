@@ -76,35 +76,37 @@ if (chatForm) {
   const pinCount = document.getElementById("pin-count");
   const readyBtn = document.getElementById("ready-btn");
 
-  function scrollChat() { log.scrollTop = log.scrollHeight; }
-  scrollChat();
-
-  function appendMessage(role, text, messageId) {
-    const wrap = document.createElement("div");
-    wrap.className = `msg msg-${role}`;
-    if (messageId) wrap.dataset.messageId = messageId;
-    const meta = document.createElement("div");
-    meta.className = "msg-meta";
-    meta.textContent = role === "doctor" ? "YOU" : "Patient";
-    const body = document.createElement("div");
-    body.className = "msg-body";
-    body.textContent = text;
-    wrap.appendChild(meta);
-    wrap.appendChild(body);
-    if (role === "patient" && messageId) {
-      const actions = document.createElement("div");
-      actions.className = "msg-actions";
-      const btn = document.createElement("button");
-      btn.className = "pin-btn";
-      btn.dataset.messageId = messageId;
-      btn.dataset.label = "Observation";
-      btn.textContent = "Pin as evidence";
-      actions.appendChild(btn);
-      wrap.appendChild(actions);
+    function scrollChat() {
+        log.scrollTop = log.scrollHeight;
     }
-    log.appendChild(wrap);
     scrollChat();
-  }
+
+    function appendMessage(role, text, sender, messageId) {
+        const wrap = document.createElement("div");
+        wrap.className = `msg msg-${role}`;
+        if (messageId) wrap.dataset.messageId = messageId;
+        const meta = document.createElement("div");
+        meta.className = "msg-meta";
+        meta.textContent = sender || "";
+        const body = document.createElement("div");
+        body.className = "msg-body";
+        body.textContent = text;
+        wrap.appendChild(meta);
+        wrap.appendChild(body);
+        if (role === "patient" && messageId) {
+            const actions = document.createElement("div");
+            actions.className = "msg-actions";
+            const btn = document.createElement("button");
+            btn.className = "pin-btn";
+            btn.dataset.messageId = messageId;
+            btn.dataset.label = "Observation";
+            btn.textContent = "Pin as evidence";
+            actions.appendChild(btn);
+            wrap.appendChild(actions);
+        }
+        log.appendChild(wrap);
+        scrollChat();
+    }
 
   function applySummary(s) {
     if (!s) return;
@@ -137,34 +139,39 @@ if (chatForm) {
     }[m]));
   }
 
-  // Send message
-  chatForm.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const text = input.value.trim();
-    if (!text) return;
+    // Send message
+    chatForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const text = input.value.trim();
+        if (!text) return;
 
-    input.value = "";
-    sendBtn.disabled = true;
-    appendMessage("doctor", text);
-
-    try {
-      const data = await post("/api/message", { message: text });
-      appendMessage("patient", data.reply.text, data.reply.message_id);
-      applySummary(data.summary);
-      if (data.ended) {
-        appendMessage("system", "The patient ended the interview.");
-        readyBtn.disabled = true;
-        input.disabled = true;
+        input.value = "";
         sendBtn.disabled = true;
-        setTimeout(() => goto("/review"), 1500);
-      }
-    } catch (err) {
-      appendMessage("system", err.message);
-    } finally {
-      sendBtn.disabled = false;
-      input.focus();
-    }
-  });
+        appendMessage("doctor", text, "You");
+
+        try {
+            const data = await post("/api/message", { message: text });
+            appendMessage(
+                "patient",
+                data.reply.text,
+                data.reply.sender_name,
+                data.reply.message_id,
+            );
+            applySummary(data.summary);
+            if (data.ended) {
+                appendMessage("system", "The patient ended the interview.", "");
+                readyBtn.disabled = true;
+                input.disabled = true;
+                sendBtn.disabled = true;
+                setTimeout(() => goto("/review"), 1500);
+            }
+        } catch (err) {
+            appendMessage("system", err.message, "");
+        } finally {
+            sendBtn.disabled = false;
+            input.focus();
+        }
+    });
 
   // Pin/unpin via delegated clicks
   document.body.addEventListener("click", async (e) => {

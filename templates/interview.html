@@ -52,7 +52,7 @@
       {% for msg in conversation %}
         {% if msg.role == 'patient' %}
           <div class="msg msg-patient" data-message-id="{{ msg.message_id }}">
-            <div class="msg-meta">{{ 'Alex' if msg.turn > 0 else 'Presenting' }}</div>
+            <div class="msg-meta">{{ msg.sender_name }}</div>
             <div class="msg-body">{{ msg.text }}</div>
             <div class="msg-actions">
               <button class="pin-btn" data-message-id="{{ msg.message_id }}"
