@@ -5,7 +5,7 @@
   <div>
     <div class="eyebrow">03 / INTERVIEW</div>
     <h1>Listen closely. Follow the evidence.</h1>
-    <p class="lede">{{ patient.name }} · {{ discipline }} · Calm · {{ summary.remaining }} questions remaining</p>
+    <p class="lede">{{ patient.name }} · {{ discipline }} · Calm · {{ summary.questions_asked }} questions asked</p>
   </div>
   <button id="ready-btn" class="btn-primary">
     Ready to diagnose
@@ -32,14 +32,10 @@
     </div>
 
     <div class="card progress-card">
-      <div class="progress-head">
-        <strong id="q-count">{{ summary.questions_asked }} questions asked</strong>
-        <span class="muted-small" id="q-remaining">{{ summary.remaining }} / {{ summary.questions_budget }} remaining</span>
-      </div>
-      <div class="progress-track">
-        <div class="progress-fill" id="q-fill"
-             data-pct="{{ ((summary.questions_asked / summary.questions_budget * 100) | round(1)) }}"></div>
-      </div>
+    <div class="progress-head">
+    <strong id="q-count">{{ summary.questions_asked }} questions asked</strong>
+    </div>
+    </div>
   </aside>
 
   <section class="card chat-panel">

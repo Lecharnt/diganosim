@@ -74,9 +74,7 @@ if (chatForm) {
     const input = document.getElementById("chat-input");
     const sendBtn = document.getElementById("send-btn");
     const log = document.getElementById("chat-log");
-    const qFill = document.getElementById("q-fill");
     const qCount = document.getElementById("q-count");
-    const qRemaining = document.getElementById("q-remaining");
     const pinList = document.getElementById("pin-list");
     const pinCount = document.getElementById("pin-count");
     const readyBtn = document.getElementById("ready-btn");
@@ -116,8 +114,6 @@ if (chatForm) {
     function applySummary(s) {
         if (!s) return;
         qCount.textContent = `${s.questions_asked} questions asked`;
-        qRemaining.textContent = `${s.remaining} / ${s.questions_budget} remaining`;
-        qFill.style.width = `${(s.questions_asked / s.questions_budget) * 100}%`;
         pinCount.textContent = s.pin_count;
     }
 
@@ -191,16 +187,12 @@ if (chatForm) {
         const pinBtn = e.target.closest(".pin-btn");
         if (pinBtn) {
             const messageId = pinBtn.dataset.messageId;
-            const label = prompt(
-                "Label this evidence (e.g. Onset, Severity, Family):",
-                "Observation",
-            );
-            if (label === null) return;
+            const label = "Observation";          // or read from a <select> in the page
             try {
                 const data = await post("/api/pin", {
                     message_id: messageId,
-                    label: label || "Observation",
-                    category: label || "Other",
+                    label,
+                    category: label,
                 });
                 renderPin(data.pin, messageId);
                 applySummary(data.summary);

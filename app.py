@@ -769,8 +769,6 @@ def state_summary(state: dict) -> dict:
     p = state["patient"] or {}
     return {
         "questions_asked": state["questions_asked"],
-        "questions_budget": state["questions_budget"],
-        "remaining": max(0, state["questions_budget"] - state["questions_asked"]),
         "pin_count": len(state["pins"]),
         "candidate_count": len(state["differential"]),
         "status": state["status"],
@@ -792,8 +790,9 @@ def landing():
 # ---- Routes --------------------------------------------------------------
 @app.route("/setup")
 def setup():
-    # Fresh session state each time the setup screen is loaded.
-    new_state()
+    sid = session.get("sid")
+    if not sid or sid not in SESSIONS:
+        new_state()
     state = SESSIONS[session["sid"]]
     return render_template(
         "setup.html",
@@ -815,7 +814,9 @@ def api_start():
     if discipline_key not in DISCIPLINES:
         return jsonify({"error": "Unknown discipline"}), 400
 
+    new_state()                 # <-- fresh game starts here, not on page load
     state = current_state()
+
     state["discipline_key"] = discipline_key
     state["focus"] = focus
     doctor_role = discipline_key
@@ -886,9 +887,6 @@ def api_message():
         return jsonify({"error": "No patient"}), 400
     if state["status"] != "interview":
         return jsonify({"error": "Not in interview"}), 400
-    if state["questions_asked"] >= state["questions_budget"]:
-        return jsonify({"error": "Question budget exhausted",
-                        "next": url_for("reason")}), 400
 
     data = request.get_json(silent=True) or {}
     text = (data.get("message") or "").strip()
