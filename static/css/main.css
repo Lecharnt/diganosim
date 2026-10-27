@@ -216,21 +216,32 @@ html,body {height: 100%;}
 .candidate-form{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
 .candidate-form input, .candidate-form .input-wrapper {flex:1;min-width:160px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font:inherit}
 .candidate-form input:focus { outline: 1px solid var(--primary); }
-.candidate-form .input-wrapper {
-  display: flex;
-  align-items: baseline;
+.candidate-form {
+    display: flex;
+    flex-direction: column;   /* stack the three controls */
+    gap: 10px;
 }
+
+.input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
 .input-wrapper input {
-  padding: 0;
-  border: none;
-  min-width: 3em;
-appearance: textfield;
-text-align: right;
-flex-grow: 1;
+    flex: 1 1 auto;
+    min-width: 0;             /* lets the input shrink instead of overflowing */
+    box-sizing: border-box;
 }
+
 .input-wrapper--unit {
-  color: var(--muted);
-  white-space: pre;
+    position: static;         /* cancel any absolute positioning */
+    flex: 0 0 auto;
+    white-space: nowrap;
+    font-size: 0.85rem;
+    color: var(--muted, #6b7280);
 }
 .input-wrapper input:focus { outline: none; }
 .input-wrapper:focus-within, .input-wrapper:has( input:focus) { outline: 1px solid var(--primary); }
