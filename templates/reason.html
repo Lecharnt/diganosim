@@ -61,10 +61,10 @@
 
     <form id="candidate-form" class="candidate-form">
       <input id="candidate-name" type="text" placeholder="Add a candidate diagnosis…" autocomplete="off">
-      <span class="input-wrapper">
+      <label class="input-wrapper">
         <input id="candidate-confidence" type="number" min="0" max="100" placeholder="Confidence %" value="25">
-        % confident
-      </span>
+        <span class="input-wrapper--unit">% confident</span>
+      </label>
       <button class="btn-primary" type="submit">Add candidate</button>
     </form>
 
