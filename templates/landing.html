@@ -1,0 +1,218 @@
+{% block head %}
+<style>
+    .hero {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 120ch;
+        max-width: 100%;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero h1 {
+        margin-top: 1em;
+    }
+
+    .brand-mark.brand-mark-soft {
+        font-size: 5em;
+        background-color: var(--primary-soft);
+        width: 1.5em;
+        height: 1.5em;
+        border-radius: 0.35em;
+        color: var(--primary);
+    }
+
+    .factproof {
+        display: flex;
+        align-items: center;
+        width: max-content;
+        max-width: 100%;
+        margin: 0 auto;
+        gap: 1em;
+        line-height: 1.7;
+    }
+
+    .factproof ul {
+        list-style-type: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .fact-icon path {
+        fill: var(--primary)
+    }
+
+    .hero-process h2 {
+        color: var(--primary);
+        margin-bottom: 0.5em;
+    }
+
+    .hero-process {
+        list-style-type: none;
+        display: flex;
+        justify-content: space-around;
+        width: 100%;
+        flex-wrap: wrap;
+        padding: 0;
+        margin: 2em 0;
+    }
+
+    .hero-process svg {
+        width: 4rem;
+        height: 4rem;
+    }
+
+    .hero-process path {
+        fill: var(--primary)
+    }
+
+    .hero hr {
+        border: 1px solid var(--primary-soft);
+        width: 80%;
+    }
+
+    .hero .cta {
+        margin: 1em 0;
+    }
+
+    .walkthrough {
+        margin-top: 4em;
+    }
+    .walkthrough ol {
+        list-style-type: none;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        gap: 1em;
+    }
+
+    section > h2 {
+        font-size: 1.5em;
+        text-align: center;
+    }
+
+    .walkthrough li.card {
+        width: 80ch;
+        max-width: 100%;
+        --wiggle: 0;
+        transform: translateX(calc(var(--wiggle) * 0.1 * (min(1440px, 100vw) - 100%)));
+    }
+
+    .walkthrough li.card:nth-child(4n) {
+        --wiggle: -1;
+    }
+
+    .walkthrough li.card:nth-child(4n+1),
+    .walkthrough li.card:nth-child(4n+3) {
+        --wiggle: 1;
+    }
+    .walkthrough li.card:nth-child(4n+2) {
+        --wiggle: 0;
+    }
+</style>
+{% endblock %}
+
+{% extends "base.html" %}
+{% block title %}DiagnoSim{% endblock %}
+{% block content %}
+<section class="hero card">
+    <span class="brand-mark brand-mark-soft">&#9877;</span>
+    <h1>Welcome to DiagnoSim</h1>
+    <p>Build diagnostic confidence, one patient at a time.</p>
+
+    <ol class="hero-process">
+        <li>
+            <svg clip-rule="evenodd" fill-rule="evenodd" stroke-linejoin="round" stroke-miterlimit="2"
+                viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path
+                    d="m10.5 17.25c0-.414.336-.75.75-.75h10c.414 0 .75.336.75.75s-.336.75-.75.75h-10c-.414 0-.75-.336-.75-.75zm-1.5-3.55c0-.53-.47-1-1-1h-5c-.53 0-1 .47-1 1v4.3c0 .53.47 1 1 1h5c.53 0 1-.47 1-1zm1.5-1.7c0-.414.336-.75.75-.75h10c.414 0 .75.336.75.75s-.336.75-.75.75h-10c-.414 0-.75-.336-.75-.75zm-1.5-6c0-.53-.47-1-1-1h-5c-.53 0-1 .47-1 1v4.3c0 .53.47 1 1 1h5c.53 0 1-.47 1-1zm1.5.75c0-.414.336-.75.75-.75h10c.414 0 .75.336.75.75s-.336.75-.75.75h-10c-.414 0-.75-.336-.75-.75z"
+                    fill-rule="nonzero" />
+            </svg>
+            <h2>Pick specialty</h2>
+            <p>Choose your clinical focus</p>
+        </li>
+        <li>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                <path
+                    d="M17.454 12.537c2.782 0 5.046 1.779 5.046 3.967 0 1.12-.462 1.745-1.102 2.509-.021.746-.049 1.054.139 1.866-.891-.306-.986-.396-1.666-.813-.894.218-1.489.38-2.465.38-3.087 0-4.998-2.046-4.998-3.942 0-2.188 2.264-3.967 5.046-3.967zm0-1.5c-3.436 0-6.546 2.292-6.546 5.467 0 2.799 2.633 5.442 6.498 5.442.699 0 1.44-.087 2.213-.275.914.561 2.933 1.128 4.352 1.385-.53-1.044-1.117-2.479-1.088-3.479.714-.853 1.117-1.953 1.117-3.073 0-3.158-3.089-5.467-6.546-5.467zm-8.485 4.614c-1.138-.11-1.611-.247-2.611-.491-.97.596-1.26.815-3.008 1.374.418-1.514.364-2.183.333-3.183-.834-1-1.683-2.07-1.683-3.943 0-3.502 3.589-6.352 8-6.352 4.264 0 7.748 2.664 7.978 6.004.698.038 1.377.14 2.021.315-.022-4.834-4.762-8.319-9.999-8.319-5.281 0-10 3.527-10 8.352 0 1.71.615 3.391 1.705 4.695.047 1.527-.851 3.718-1.661 5.313 2.168-.391 5.252-1.258 6.649-2.115.802.196 1.578.314 2.33.374-.135-.749-.148-1.317-.054-2.024z" />
+            </svg>
+            <h2>Interview patient</h2>
+            <p>Ask, listen and collect evidence.</p>
+        </li>
+        <li>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                <path
+                    d="M22 2v22h-20v-22h3c1.23 0 2.181-1.084 3-2h8c.82.916 1.771 2 3 2h3zm-11 1c0 .552.448 1 1 1 .553 0 1-.448 1-1s-.447-1-1-1c-.552 0-1 .448-1 1zm9 1h-4l-2 2h-3.897l-2.103-2h-4v18h16v-18zm-13 9.729l.855-.791c1 .484 1.635.852 2.76 1.654 2.113-2.399 3.511-3.616 6.106-5.231l.279.64c-2.141 1.869-3.709 3.949-5.967 7.999-1.393-1.64-2.322-2.686-4.033-4.271z" />
+            </svg>
+            <h2>Get feedback</h2>
+            <p>Trace your reasoning to sources.</p>
+        </li>
+    </ol>
+    <hr>
+    <a href="{{url_for('setup')}}" class="btn-primary cta">Start Practicing <svg width="16" height="16"
+            viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3.33282 8.00002H12.6672M8.00002 12.6672L12.6672 8.00002L8.00002 3.33282" stroke-width="1.7"
+                stroke-linecap="round" stroke="white" />
+        </svg>
+    </a>
+</section>
+
+
+<div class="factproof">
+    <svg class="fact-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+        <path
+            d="M12 0c-3.371 2.866-5.484 3-9 3v11.535c0 4.603 3.203 5.804 9 9.465 5.797-3.661 9-4.862 9-9.465v-11.535c-3.516 0-5.629-.134-9-3zm-.548 15l-3.452-3.362 1.237-1.239 2.215 2.123 4.382-4.475 1.238 1.238-5.62 5.715z" />
+    </svg>
+
+    <ul class="facts">
+
+        <li>A simulated patient. A safe place to think. For learning, never for clinical decisions.</li>
+        <li>Evidence-aware practice inspired by the MedQuAD question–answer structure</li>
+        <li>All long-term conversation data is stored on your device. We don't save or train on your data.</li>
+
+    </ul>
+</div>
+
+<section class="walkthrough">
+<h2>How it Works</h2>
+
+<ol>
+    <li class="card">
+        <h3>Pick a Patient</h3>
+        <p>Decide whether you'd like to focus on a specialty, or treat common diseases across specialties. The system
+            will generate a patient that fits in to the category you pick. You can customize the patient's temperament
+            and reaction for a challenge.</p>
+    </li>
+    <li class="card">
+        <h3>Discuss, Investigate, and collect Evidence</h3>
+        <p>Talk to the patient and determine what kind of disease or disorder they have. You can save details that they
+            say to your notes in order to support your diagnosis. Feel free to consult references or use only your
+            memory, as you prefer.</p>
+    </li>
+    <li class="card">
+        <h3>Create your Differential</h3>
+        <p>Many diseases could present the same, so you'll need to exclude possible options. When diseases are possible,
+            put them in your differential list (up to 4 diseases) to compare later.</p>
+    </li>
+    <li class="card">
+        <h3>Give your Diagnosis</h3>
+        <p>When you're certain, give a diagnosis supported by your evidence. For full points, you'll need to note why
+            the patient <em>doesn't</em> have other possible diseases. You don't need to recommend treatment; just
+            identify what they have.</p>
+    </li>
+    <li class="card">
+        <h3>Get your Score</h3>
+        <p>Our system grades your patient interaction, reasoning, differential, notes, and diagnosis. See where each
+            point of your score comes from, out of 100.</p>
+    </li>
+    <li class="card">
+        <h3>Review your Performance</h3>
+        <p>Compare your performance to the past, and retry or change your approach.</p>
+    </li>
+</ol>
+</section>
+
+{% endblock %}

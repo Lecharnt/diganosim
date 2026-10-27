@@ -9,12 +9,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link href="{{ url_for('static', filename='css/main.css') }}" rel="stylesheet">
 <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+{% block head %}{% endblock %}
 </head>
 <body>
 <div class="page">
 
   <header class="topbar">
-    <a class="brand" href="{{ url_for('setup') }}">
+    <a class="brand" href="{{ url_for('landing') }}">
       <span class="brand-mark">&#9877;</span>
       <span class="brand-name">DiagnoSim</span>
     </a>

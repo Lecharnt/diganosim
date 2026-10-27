@@ -783,9 +783,14 @@ def state_summary(state: dict) -> dict:
         } if p else None,
     }
 
+@app.route("/")
+def landing():
+    return render_template(
+            "landing.html",
+        )
 
 # ---- Routes --------------------------------------------------------------
-@app.route("/")
+@app.route("/setup")
 def setup():
     # Fresh session state each time the setup screen is loaded.
     new_state()
