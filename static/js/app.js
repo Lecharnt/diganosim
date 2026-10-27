@@ -363,25 +363,31 @@ if (assessForm) {
 
 /* ------------------ PAST ATTEMPTS ------------------ */
 function loadAttemptTables(prevData) {
-    for (const table of document.getElementsByTagName("past-attempts-table")) {
-      const actualTable = document.createElement("table");
-      actualTable.classList.add("attempts");
-      
-      const thead = document.createElement("thead");
-      thead.innerHTML = `<tr><th>Specialty</th><th>Diagnosis</th><th>Score</th><th>Date</th></tr>`;
-      actualTable.appendChild(thead);
+    if(!prevData) prevData = JSON.parse(
+        localStorage.getItem("previous-attempts-json") || "[]",
+    );
 
-      const tbody = document.createElement("tbody");
-      actualTable.appendChild(tbody);
-      for(const attempt of prevData) {
-        const tr = document.createElement("tr");
-        tr.appendChild(document.createElement("td")).textContent = attempt.discipline_key;
-        tr.appendChild(document.createElement("td")).textContent = (attempt.feedback || {}).disease;
-        tr.appendChild(document.createElement("td")).textContent = (attempt.feedback || {}).total + " / 100";
-        tr.appendChild(document.createElement("td")).textContent = (new Date(attempt.started_at)).toDateString();
-        tbody.appendChild(tr);
-      }
-      table.appendChild(actualTable);
+    for (const table of document.getElementsByTagName("past-attempts-table")) {
+        table.textContent = '';
+
+        const actualTable = document.createElement("table");
+        actualTable.classList.add("attempts");
+        
+        const thead = document.createElement("thead");
+        thead.innerHTML = `<tr><th>Specialty</th><th>Diagnosis</th><th>Score</th><th>Date</th></tr>`;
+        actualTable.appendChild(thead);
+
+        const tbody = document.createElement("tbody");
+        actualTable.appendChild(tbody);
+        for(const attempt of prevData) {
+            const tr = document.createElement("tr");
+            tr.appendChild(document.createElement("td")).textContent = attempt.discipline_key;
+            tr.appendChild(document.createElement("td")).textContent = (attempt.feedback || {}).disease;
+            tr.appendChild(document.createElement("td")).textContent = (attempt.feedback || {}).total + " / 100";
+            tr.appendChild(document.createElement("td")).textContent = (new Date(attempt.started_at)).toDateString();
+            tbody.appendChild(tr);
+        }
+        table.appendChild(actualTable);
     }
 
 
@@ -405,6 +411,8 @@ if(pastAttemptStats) {
     document.getElementById("stats--specialties--detail").textContent = Array.from(specialities).slice(0, 3).join(", ");
 
     loadAttemptTables(prevData);
+} else {
+    loadAttemptTables();
 }
 
 function storeAttemptData(data) {

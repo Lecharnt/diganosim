@@ -35,18 +35,6 @@
 <section class="card mt-16">
   <h2>Past attempts</h2>
   <p class="muted-small">A record of your recent illustrative attempts.</p>
-  <table class="attempts">
-    <thead>
-      <tr><th>Specialty</th><th>Diagnosis</th><th>Score</th><th>Date</th></tr>
-    </thead>
-    <tbody>
-      <tr class="current">
-        <td>{{ discipline }}</td>
-        <td>{{ feedback.disease }}</td>
-        <td>{{ feedback.total }} / 100</td>
-        <td>{{ now if now else 'Current attempt' }}</td>
-      </tr>
-    </tbody>
-  </table>
+  <past-attempts-table/>
 </section>
 {% endblock %}
