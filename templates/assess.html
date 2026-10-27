@@ -5,52 +5,89 @@
   <div>
     <div class="eyebrow">05 / YOUR ASSESSMENT</div>
     <h1>Commit to your reasoning.</h1>
-    <p class="lede">{{ patient.name }} · {{ summary.questions_asked }} questions asked. Your assessment is final for this attempt.</p>
+    <p class="lede">{{ patient.name }} · {{ summary.questions_asked }} questions asked. Your assessment is final for
+      this attempt.</p>
   </div>
 </section>
 
-<section class="card assessment-card">
-  <form id="assess-form">
-    <div class="field">
-      <label class="eyebrow-sm">FINAL DIAGNOSIS</label>
-      <input id="assess-guess" type="text" list="differential-list"
-             placeholder="e.g. Migraine without aura" autocomplete="off">
-      <datalist id="differential-list">
-        {% for c in differential %}
+<div style="display: flex;gap:1em">
+  <section class="card assessment-card">
+    <form id="assess-form">
+      <div class="field">
+        <label class="eyebrow-sm">FINAL DIAGNOSIS</label>
+        <input id="assess-guess" type="text" list="differential-list" placeholder="e.g. Migraine without aura"
+          autocomplete="off">
+        <datalist id="differential-list">
+          {% for c in differential %}
           <option value="{{ c.name }}"></option>
-        {% endfor %}
-      </datalist>
-      <div class="muted-tiny mt-4">Selected from your differential · or type another diagnosis</div>
-    </div>
-
-    <div class="field">
-      <label class="eyebrow-sm">OVERALL CONFIDENCE</label>
-      <input id="assess-confidence" type="range" min="0" max="100" value="75"
-             oninput="document.getElementById('conf-label').textContent = this.value + '% · ' + confWord(this.value)">
-      <div class="confidence-row">
-        <span class="muted-tiny">0% · Uncertain</span>
-        <span id="conf-label" class="muted-small">75% · Fairly confident</span>
-        <span class="muted-tiny">100% · Very confident</span>
+          {% endfor %}
+        </datalist>
+        <div class="muted-tiny mt-4">Selected from your differential · or type another diagnosis</div>
       </div>
-    </div>
 
-    <div class="field">
-      <label class="eyebrow-sm">WHY?</label>
-      <textarea id="assess-reasoning" rows="7"
-                placeholder="Explain your reasoning. Reference pinned evidence where relevant."
-                maxlength="1000"></textarea>
-    </div>
+      <div class="field">
+        <label class="eyebrow-sm">OVERALL CONFIDENCE</label>
+        <input id="assess-confidence" type="range" min="0" max="100" value="75"
+          oninput="document.getElementById('conf-label').textContent = this.value + '% · ' + confWord(this.value)">
+        <div class="confidence-row">
+          <span class="muted-tiny">0% · Uncertain</span>
+          <span id="conf-label" class="muted-small">75% · Fairly confident</span>
+          <span class="muted-tiny">100% · Very confident</span>
+        </div>
+      </div>
 
-    <div class="info-strip">
-      <span class="dot-small"></span>
-      Feedback will check your evidence and reasoning, not just the diagnosis label. No treatment recommendation is needed.
-    </div>
+      <div class="field">
+        <label class="eyebrow-sm">WHY?</label>
+        <textarea id="assess-reasoning" rows="7"
+          placeholder="Explain your reasoning. Reference pinned evidence where relevant." maxlength="1000"></textarea>
+      </div>
 
-    <div class="form-actions">
-      <a href="{{ url_for('interview') }}" class="btn-ghost">Keep interviewing</a>
-      <button type="submit" class="btn-primary">Submit diagnosis</button>
+      <div class="info-strip">
+        <span class="dot-small"></span>
+        Feedback will check your evidence and reasoning, not just the diagnosis label. No treatment recommendation is
+        needed.
+      </div>
+
+      <div class="form-actions">
+        <a href="{{ url_for('interview') }}" class="btn-ghost">Keep interviewing</a>
+        <button type="submit" class="btn-primary">Submit diagnosis</button>
+      </div>
+      <div id="assess-error" class="error mt-8"></div>
+    </form>
+  </section>
+  <section class="card references">
+    <div id="candidate-list">
+      <div class="card-head">
+        <h2>Your Differential</h2>
+      </div>
+      {% for c in differential %}
+      <div class="candidate">
+        <div class="candidate-head">
+          <strong>{{ c.name }}</strong>
+        </div>
+        <div class="candidate-meta">
+          <span>Confidence: {{ c.confidence }}%</span>
+        </div>
+      </div>
+      {% endfor %}
     </div>
-    <div id="assess-error" class="error mt-8"></div>
-  </form>
-</section>
+    <h2 style="margin-top:2em">Evidence noticed</h2>
+    <div id="reason-pin-list" class="pin-list">
+      {% for pin in pins %}
+      <div class="pin-item">
+        <div class="pin-top">
+          <span class="pill-sm">{{ pin.category }}</span>
+          <span class="pin-id">{{ pin.id }}</span>
+        </div>
+        <div class="pin-text">{{ pin.text }}</div>
+        <div class="pin-footer">
+          <span class="muted-tiny">Patient, turn {{ pin.turn }}</span>
+        </div>
+      </div>
+      {% else %}
+      <p class="muted-small">No evidence pinned yet — return to the interview and pin key statements.</p>
+      {% endfor %}
+    </div>
+  </section>
+</div>
 {% endblock %}

@@ -241,7 +241,7 @@ flex-grow: 1;
 .candidate-meta{margin-top:6px;color:var(--muted-2);font-size:12px}
 
 /* ---------- assess ---------- */
-.assessment-card{max-width:760px}
+.assessment-card{max-width:760px; height: max-content}
 .field{margin-bottom:20px}
 .field label{display:block;margin-bottom:8px}
 .field input[type=text],.field textarea{width:100%;padding:11px 14px;
