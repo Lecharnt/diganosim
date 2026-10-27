@@ -5,9 +5,13 @@
   <div>
     <div class="eyebrow">04 / ORGANIZE YOUR REASONING</div>
     <h1>From patient story to differential.</h1>
-    <p class="lede">{{ patient.name }} · {{ summary.questions_asked }} questions asked · {{ summary.remaining }} remaining</p>
+    <p class="lede">{{ patient.name }} · {{ summary.questions_asked }} questions asked · {{ summary.remaining }}
+      remaining</p>
   </div>
-  <a href="{{ url_for('assess') }}" class="btn-primary">Ready to diagnose</a>
+  <div class="head-btns">
+    <a href="{{ url_for('interview') }}" class="btn-ghost">Continue interview</a>
+    <a href="{{ url_for('assess') }}" class="btn-primary">Ready to diagnose</a>
+  </div>
 </section>
 
 <div class="reason-grid">
@@ -18,18 +22,18 @@
     </div>
     <div id="reason-pin-list" class="pin-list">
       {% for pin in pins %}
-        <div class="pin-item">
-          <div class="pin-top">
-            <span class="pill-sm">{{ pin.category }}</span>
-            <span class="pin-id">{{ pin.id }}</span>
-          </div>
-          <div class="pin-text">{{ pin.text }}</div>
-          <div class="pin-footer">
-            <span class="muted-tiny">Patient, turn {{ pin.turn }}</span>
-          </div>
+      <div class="pin-item">
+        <div class="pin-top">
+          <span class="pill-sm">{{ pin.category }}</span>
+          <span class="pin-id">{{ pin.id }}</span>
         </div>
+        <div class="pin-text">{{ pin.text }}</div>
+        <div class="pin-footer">
+          <span class="muted-tiny">Patient, turn {{ pin.turn }}</span>
+        </div>
+      </div>
       {% else %}
-        <p class="muted-small">No evidence pinned yet — return to the interview and pin key statements.</p>
+      <p class="muted-small">No evidence pinned yet — return to the interview and pin key statements.</p>
       {% endfor %}
     </div>
   </section>
@@ -43,21 +47,24 @@
 
     <div id="candidate-list">
       {% for c in differential %}
-        <div class="candidate">
-          <div class="candidate-head">
-            <strong>{{ c.name }}</strong>
-            <button class="unpin" data-index="{{ loop.index0 }}">Remove</button>
-          </div>
-          <div class="candidate-meta">
-            <span>Confidence: {{ c.confidence }}%</span>
-          </div>
+      <div class="candidate">
+        <div class="candidate-head">
+          <strong>{{ c.name }}</strong>
+          <button class="unpin" data-index="{{ loop.index0 }}">Remove</button>
         </div>
+        <div class="candidate-meta">
+          <span>Confidence: {{ c.confidence }}%</span>
+        </div>
+      </div>
       {% endfor %}
     </div>
 
     <form id="candidate-form" class="candidate-form">
       <input id="candidate-name" type="text" placeholder="Add a candidate diagnosis…" autocomplete="off">
-      <input id="candidate-confidence" type="number" min="0" max="100" placeholder="Confidence %" value="25">
+      <span class="input-wrapper">
+        <input id="candidate-confidence" type="number" min="0" max="100" placeholder="Confidence %" value="25">
+        % confident
+      </span>
       <button class="btn-primary" type="submit">Add candidate</button>
     </form>
 

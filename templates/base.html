@@ -20,7 +20,7 @@
     </a>
     <nav class="topnav">
       <a href="{{ url_for('setup') }}" class="active">Practice</a>
-      <a href="{{ url_for('keep_building') if summary.status in ['review','done'] else '#' }}">Past attempts</a>
+      <a href="{{ url_for('past_attempts') if summary is defined and summary.status in ['review','done'] else url_for('past_attempts') }}">Past attempts</a>
     </nav>
     <div class="workspace-pill">STUDENT WORKSPACE</div>
     <div class="user">

@@ -261,7 +261,7 @@ def disease_reference(disease: str, limit_rows: int = 8) -> tuple[str, list[dict
     )
     return text, selected
 
-name_to_gender = {
+PATIENT_NAME_GENDER = {
     "Alex Morgan": "Male",
     "Jamie Parker": "Female",
     "Taylor Reed": "Female",
@@ -522,22 +522,7 @@ def _fallback_grade(state: dict, correct: bool) -> dict:
 # ---- Patient creation ----------------------------------------------------
 def make_patient(disease: str, doctor_role: str) -> dict:
     persona = random.choice(PERSONAS)
-    name = random.choice([
-    "Alex Morgan", "Jamie Parker", "Taylor Reed", "Jordan Ellis",
-    "Casey Brooks", "Riley Bennett", "Sam Rivera", "Avery Collins",
-    "Morgan Hayes", "Drew Mitchell", "Cameron Foster", "Quinn Bailey",
-    "Skyler James", "Peyton Brooks", "Reese Anderson", "Blake Sullivan",
-    "Rowan Cooper", "Charlie Bennett", "Dakota Price", "Emerson Gray",
-    "Finley Carter", "Harper Wilson", "Logan Murphy", "Kendall Ross",
-    "Parker James", "Sydney Clarke", "Jesse Thompson", "Robin Hayes",
-    "Elliot Turner", "Adrian Wells", "Sage Peterson", "Micah Reynolds",
-    "Bailey Morgan", "Jamie Lawson", "Frankie Dawson", "Noah Bennett",
-    "Lennon Pierce", "Alexis Ward", "Shawn Fletcher", "Remy Sullivan",
-    "Cody Rivers", "Tatum Ellis", "Devon Mitchell", "Ari Campbell",
-    "Mason Cole", "Olivia Hart", "Paige Turner", "Will Power",
-    "Justin Time",
-    "Jordan Ellis"
-    ])
+    name = random.choice(list(PATIENT_NAME_GENDER.keys()))
     age = random.randint(18, 78)
     facts, _ = disease_reference(disease)
     prompt = f"""
@@ -589,7 +574,7 @@ Never include the diagnosis name or closely related conditions in any field.
     )
 
     profile.update({
-        "name": name, "age": age, "persona": persona, "disease": disease,
+        "name": name, "age": age, "persona": persona, "disease": disease, "gender": PATIENT_NAME_GENDER[name],
         "doctor_role": doctor_role, "clues_revealed": [], "turns": 0,
     })
     return profile
@@ -1061,7 +1046,7 @@ def api_assess():
     }
     state["feedback"] = build_feedback(state)
     state["status"] = "review"
-    return jsonify({"ok": True, "next": url_for("review")})
+    return jsonify({"ok": True, "next": url_for("review"), "attempt": state })
 
 def build_feedback(state: dict) -> dict:
     disease = state["disease"]
@@ -1153,6 +1138,13 @@ def keep_building():
         discipline=state["discipline_key"],
         summary=state_summary(state),
     )
+
+@app.route("/past_attempts")
+def past_attempts():
+    return render_template(
+        "past_attempts.html",
+    )
+
 
 
 @app.post("/api/retry")

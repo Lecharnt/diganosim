@@ -13,7 +13,7 @@
       <div class="avatar-lg">{{ patient.name.split()[0][0] }}{{ patient.name.split()[-1][0] }}</div>
       <div>
         <div class="patient-name">{{ patient.name }}</div>
-        <div class="muted-small">{{ patient.age }} years · {{ discipline }}</div>
+        <div class="muted-small">{{ patient.age }} years · {{ patient.gender }}</div>
       </div>
       <span class="pill">{{ 'Calm' if patient.trust >= 0.2 else ('Guarded' if patient.trust < -0.2 else 'Neutral') }}</span>
     </div>

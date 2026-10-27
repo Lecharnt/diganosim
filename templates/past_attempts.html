@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Your assessment — DiagnoSim{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <div class="eyebrow">Reflect & Refine</div>
+    <h1>Past attempts</h1>
+    <p class="lede">Revisit your reasoning, review the evidence, and choose a focus for your next case.</p>
+  </div>
+</section>
+
+<section id="attempt-history--stats">
+    <div class="card">
+        <div class="eyebrow">Attempts</div>
+        <h2 id="stats--count"></h2>
+    </div>
+    <div class="card">
+        <div class="eyebrow">Average Score</div>
+        <h2><span id="stats--average"></span><span class="tinynote"> / 100</span></h2>
+    </div>
+    <div class="card">
+        <div class="eyebrow">Latest Score</div>
+        <h2><span id="stats--latest"></span><span class="tinynote"> / 100</span></h2>
+    </div>
+    <div class="card">
+        <div class="eyebrow">Specialties Practiced</div>
+        <h2 id="stats--specialties">4</h2>
+        <span id="stats--specialties--detail" class="detail">4</span>
+    </div>
+</section>
+
+<section class="card attempt-history">
+  <past-attempts-table></past-attempts-table>
+</section>
+{% endblock %}

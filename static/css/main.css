@@ -212,7 +212,7 @@ hr{border:0;border-top:1px solid var(--line);margin:16px 0}
 .reason-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
 @media (max-width:900px){.reason-grid{grid-template-columns:1fr}}
 .candidate-form{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
-.candidate-form input{flex:1;min-width:160px;padding:10px 12px;border:1px solid var(--line);
+.candidate-form input, .candidate-form .input-wrapper {flex:1;min-width:160px;padding:10px 12px;border:1px solid var(--line);
   border-radius:8px;font:inherit}
 .candidate-form input[type=number]{flex:0 0 120px}
 .candidate{background:var(--surface);border:1px solid var(--line);border-radius:10px;
@@ -271,6 +271,30 @@ hr{border:0;border-top:1px solid var(--line);margin:16px 0}
 .attempts td{padding:12px;border-top:1px solid var(--line)}
 .attempts tr.current td{background:var(--surface-soft)}
 
+/* ---------- past attempts ---------- */
+#attempt-history--stats .eyebrow {
+  color: var(--muted);
+}
+#attempt-history--stats h2 {
+  font-size: 2.28em;
+  color: var(--primary);
+}
+#attempt-history--stats {
+display: flex;
+gap: 1em;
+margin-bottom: 20px;
+}
+#attempt-history--stats .card {
+flex-grow: 1;
+}
+#attempt-history--stats .card span.detail {
+  color: var(--muted-2);
+}
+
+#attempt-history--stats .card h2 .tinynote {
+  font-weight: 400;
+  font-size: 1rem;
+}
 
 .feedback-row{padding:16px 0;border-bottom:1px solid var(--line)}
 .feedback-row:last-child{border-bottom:none}
