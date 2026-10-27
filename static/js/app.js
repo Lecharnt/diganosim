@@ -401,7 +401,7 @@ if(pastAttemptStats) {
 
     const count = prevData.length;
     const average = prevData.reduce((acc, x)=>acc + x.feedback.total || 0, 0) / count;
-    const latest = prevData[prevData.length - 1].feedback.total;
+    const latest = prevData[0].feedback.total;
     const specialities = prevData.reduce((acc, x)=>acc.add(x.discipline_key), new Set());
 
     document.getElementById("stats--count").textContent = count;
@@ -419,7 +419,10 @@ function storeAttemptData(data) {
     const prevData = JSON.parse(
         localStorage.getItem("previous-attempts-json") || "[]",
     );
-    prevData.push(data);
+    prevData.unshift(data);
+    if(data.length > 15) {
+        data.pop();
+    }
     localStorage.setItem("previous-attempts-json", JSON.stringify(prevData));
 }
 
